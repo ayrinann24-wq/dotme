@@ -25,6 +25,19 @@
 			'<button type="button" class="fit" data-act="fit" aria-label="Fit to screen">FIT</button>';
 		el.appendChild(controls);
 
+		// Auto-hide controls after a short idle period; any interaction brings them back.
+		var idleTimer;
+		function wake() {
+			controls.classList.remove('idle');
+			clearTimeout(idleTimer);
+			idleTimer = setTimeout(function () { controls.classList.add('idle'); }, 2500);
+		}
+		['pointerdown', 'pointermove', 'wheel', 'touchstart'].forEach(function (t) {
+			el.addEventListener(t, wake, { passive: true });
+		});
+		document.addEventListener('keydown', wake);
+		wake();
+
 		var scale = 1, x = 0, y = 0, fitScale = 1, minScale = 0.1, maxScale = 4;
 		var natW = 0, natH = 0, ready = false, userMoved = false;
 

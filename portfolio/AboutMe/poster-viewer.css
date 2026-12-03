@@ -64,6 +64,16 @@ body.poster-page .header {
 	display: flex;
 	gap: 6px;
 	z-index: 2;
+	margin-bottom: env(safe-area-inset-bottom, 0px);
+	margin-right: env(safe-area-inset-right, 0px);
+	opacity: 1;
+	transition: opacity .4s ease;
+}
+
+/* Auto-hide so the controls don't cover the poster */
+.poster-controls.idle {
+	opacity: 0;
+	pointer-events: none;
 }
 
 .poster-controls button {
