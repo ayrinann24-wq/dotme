@@ -1,0 +1,91 @@
+/* Full-page zoom/pan poster viewer (used by AboutMe/Manhattan and AboutMe/RoadTrips) */
+html, body.poster-page {
+	height: 100%;
+}
+
+body.poster-page {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	height: 100dvh;
+	overflow: hidden;
+}
+
+body.poster-page .header {
+	flex: 0 0 auto;
+	padding-bottom: 12px;
+}
+
+.poster-viewer {
+	position: relative;
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: hidden;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.poster-viewer.dragging {
+	cursor: grabbing;
+}
+
+.poster-viewer img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	transform-origin: 0 0;
+	max-width: none;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity .3s ease;
+	will-change: transform;
+}
+
+.poster-viewer img.ready {
+	opacity: 1;
+}
+
+.poster-viewer .loading {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 12px;
+	color: #666;
+}
+
+.poster-controls {
+	position: absolute;
+	right: 16px;
+	bottom: 16px;
+	display: flex;
+	gap: 6px;
+	z-index: 2;
+}
+
+.poster-controls button {
+	width: 36px;
+	height: 36px;
+	border: 1px solid #010101;
+	background: rgba(241, 241, 241, .85);
+	color: #010101;
+	font-family: "Space Mono", monospace;
+	font-size: 16px;
+	line-height: 1;
+	cursor: pointer;
+	padding: 0;
+}
+
+.poster-controls button:hover {
+	background: #010101;
+	color: #F1F1F1;
+}
+
+.poster-controls button.fit {
+	width: auto;
+	padding: 0 10px;
+	font-size: 11px;
+}
